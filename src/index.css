@@ -17,15 +17,22 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
   font-family: var(--font-body);
   background:
     radial-gradient(circle at top, rgba(255, 255, 255, 0.55), transparent 30%),
     linear-gradient(180deg, #fbf8f3 0%, #f4eee6 45%, #f8f4ed 100%);
   color: #1f2f35;
+}
+
+#root {
+  min-height: 100svh;
 }
 
 * {
@@ -55,14 +62,47 @@ img {
 }
 
 .section-title {
-  @apply font-display text-4xl leading-none text-deep-navy md:text-5xl;
+  @apply font-display text-[2.35rem] leading-[0.96] text-deep-navy md:text-5xl;
 }
 
 .field {
-  @apply w-full border-b border-deep-navy/15 bg-transparent px-0 py-4 text-sm text-deep-navy outline-none transition placeholder:text-deep-navy/45 focus:border-deep-ocean;
+  @apply w-full border-b border-deep-navy/20 bg-transparent px-0 py-4 text-sm text-deep-navy outline-none transition placeholder:text-deep-navy/55 focus:border-deep-ocean;
+}
+
+.field,
+.field::-webkit-date-and-time-value,
+.field::-webkit-datetime-edit,
+.field::-webkit-datetime-edit-text,
+.field::-webkit-datetime-edit-month-field,
+.field::-webkit-datetime-edit-day-field,
+.field::-webkit-datetime-edit-year-field {
+  color: #102531;
+}
+
+.field::-webkit-calendar-picker-indicator {
+  opacity: 0.85;
+}
+
+.hero-image::after,
+.dining-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-image::after {
+  background:
+    linear-gradient(180deg, rgba(8, 18, 24, 0.18) 0%, rgba(8, 18, 24, 0.48) 65%, rgba(8, 18, 24, 0.68) 100%);
+}
+
+.dining-image::after {
+  background:
+    linear-gradient(180deg, rgba(8, 18, 24, 0.08) 0%, rgba(8, 18, 24, 0.18) 100%);
 }
 
 .hero-image {
+  position: absolute;
   background-image:
     linear-gradient(180deg, rgba(13, 24, 31, 0.18) 0%, rgba(13, 24, 31, 0.42) 45%, rgba(13, 24, 31, 0.58) 100%),
     url("https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1600&q=80");
@@ -71,6 +111,7 @@ img {
 }
 
 .dining-image {
+  position: relative;
   background-image:
     linear-gradient(90deg, rgba(10, 21, 28, 0.72) 0%, rgba(10, 21, 28, 0.36) 55%, rgba(10, 21, 28, 0.48) 100%),
     url("https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1600&q=80");
@@ -94,5 +135,15 @@ img {
 
   .gallery-card img {
     transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-shell {
+    @apply px-4;
+  }
+
+  .text-balance {
+    text-wrap: pretty;
   }
 }
